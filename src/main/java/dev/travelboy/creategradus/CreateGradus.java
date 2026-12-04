@@ -44,6 +44,7 @@ public class CreateGradus {
 		ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, GradusConfig.SPEC);
 
 		modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(GradusPackets::register));
+		modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(GradusBlocks::registerEncasing));
 		MinecraftForge.EVENT_BUS.addListener(Tiers::onAddReloadListeners);
 		MinecraftForge.EVENT_BUS.addListener(Tiers::onDatapackSync);
 		MinecraftForge.EVENT_BUS.addListener(Tiers::onTagsUpdated);

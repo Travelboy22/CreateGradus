@@ -17,9 +17,14 @@ import dev.travelboy.creategradus.tier.Tiers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -114,6 +119,73 @@ public class GradusGameTests {
 		h.assertTrue(black.maxRpm() == 256 && !black.limitsStress(), "black steel limits");
 		h.assertTrue(Tiers.of(AllBlocks.MECHANICAL_PRESS.get()).isEmpty(), "machines must have no tier");
 		h.succeed();
+	}
+
+	// ------------------------------------------------------------------ casings
+
+	/** Right-clicks the block at {@code pos} with {@code item}, as a player standing in creative mode. */
+	private static void use(GameTestHelper h, BlockPos pos, ItemLike item) {
+		Player player = h.makeMockPlayer();
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
+		h.useBlock(pos, player);
+	}
+
+	private static String id(GameTestHelper h, BlockPos pos) {
+		return BuiltInRegistries.BLOCK.getKey(h.getBlockState(pos).getBlock()).toString();
+	}
+
+	@GameTest(template = T)
+	public static void encasedPartsHaveTheirTier(GameTestHelper h) {
+		for (GradusBlocks.Encased e : GradusBlocks.ENCASED)
+			h.assertTrue(Tiers.of(e.block().get()).orElseThrow().id().getPath().equals(e.tier().id()), e.block().getId() + " not in " + e.tier().id());
+		h.succeed();
+	}
+
+	@GameTest(template = T)
+	public static void casingKeepsBronzeShaft(GameTestHelper h) {
+		motor(h, 96);
+		line(h, bronze(), bronze(), bronze());
+		use(h, MOTOR.east(2), AllBlocks.ANDESITE_CASING.get());
+		h.succeedWhen(() -> {
+			h.assertTrue(id(h, MOTOR.east(2)).equals("creategradus:andesite_encased_bronze_shaft"), "got " + id(h, MOTOR.east(2)));
+			assertRunning(h, MOTOR.east(2), 96);
+			assertRunning(h, MOTOR.east(3), 96);
+		});
+	}
+
+	@GameTest(template = T)
+	public static void createEncasedShaftStillStalls(GameTestHelper h) {
+		motor(h, 96);
+		line(h, bronze(), andesite(), bronze());
+		use(h, MOTOR.east(2), AllBlocks.BRASS_CASING.get());
+		h.succeedWhen(() -> {
+			h.assertTrue(id(h, MOTOR.east(2)).equals("create:brass_encased_shaft"), "got " + id(h, MOTOR.east(2)));
+			assertStalled(h, MOTOR.east(3), StallReason.Kind.SPEED);
+		});
+	}
+
+	@GameTest(template = T)
+	public static void casingKeepsSteelCogwheels(GameTestHelper h) {
+		BlockPos small = MOTOR.east(2);
+		BlockPos large = MOTOR.east(2).above(3);
+		h.setBlock(small, GradusBlocks.COGWHEELS.get(PartTier.STEEL).get().defaultBlockState().setValue(ShaftBlock.AXIS, Axis.X));
+		h.setBlock(large, GradusBlocks.LARGE_COGWHEELS.get(PartTier.STEEL).get().defaultBlockState().setValue(ShaftBlock.AXIS, Axis.X));
+		use(h, small, AllBlocks.BRASS_CASING.get());
+		use(h, large, AllBlocks.ANDESITE_CASING.get());
+		h.succeedWhen(() -> {
+			h.assertTrue(id(h, small).equals("creategradus:brass_encased_steel_cogwheel"), "small got " + id(h, small));
+			h.assertTrue(id(h, large).equals("creategradus:andesite_encased_steel_large_cogwheel"), "large got " + id(h, large));
+		});
+	}
+
+	@GameTest(template = T)
+	public static void girderRefusedOnMetalShaft(GameTestHelper h) {
+		h.setBlock(MOTOR.east(2), shaft(bronze(), Axis.X));
+		use(h, MOTOR.east(2), AllBlocks.METAL_GIRDER.get());
+		h.runAfterDelay(2, () -> {
+			h.assertTrue(id(h, MOTOR.east(2)).equals("creategradus:bronze_shaft"), "got " + id(h, MOTOR.east(2)));
+			h.succeed();
+		});
 	}
 
 	// ------------------------------------------------------------------ speed

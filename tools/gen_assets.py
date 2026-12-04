@@ -111,6 +111,8 @@ for tier in TIERS:
     w(mb + "cogwheel_shaft.json", {"parent": "create:block/cogwheel_shaft", "textures": {"0": top, "1": cog_axis, "particle": top}})
     w(mb + "large_cogwheel.json", {"parent": "create:block/large_cogwheel", "textures": {
         "0": cog_axis, "3": top, "4": tex(tier, "large_cogwheel"), "particle": tex(tier, "large_cogwheel")}})
+    w(mb + "cogwheel_shaftless.json", {"parent": "create:block/cogwheel_shaftless", "textures": {
+        "1_2": tex(tier, "cogwheel"), "particle": tex(tier, "cogwheel")}})
     w(mb + "large_cogwheel_shaftless.json", {"parent": "create:block/large_cogwheel_shaftless", "textures": {
         "4": tex(tier, "large_cogwheel"), "particle": tex(tier, "large_cogwheel")}})
     casing = tex(tier, "casing")
@@ -143,6 +145,32 @@ for tier in TIERS:
             "rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"{NS}:{tier}_{part}"}],
             "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
+# ---------------------------------------------------------------- encased metal parts
+# Encasing a metal part (a casing on it, as with Create's own) swaps in one of these. The casing looks like Create's,
+# so the blockstates point at Create's own encased models; the turning part inside is drawn by this mod's renderers.
+# Like Create's, they have no item and drop the part (the casing is used up).
+CASINGS = ["andesite", "brass"]
+ENCASED = [("shaft", "encased_shaft"), ("cogwheel", "encased_cogwheel"), ("large_cogwheel", "encased_large_cogwheel")]
+ENCASED_IDS = {t: [] for t in TIERS}
+with zipfile.ZipFile(create_jar()) as z:
+    for tier in TIERS:
+        for casing in CASINGS:
+            for part, kind in ENCASED:
+                name = f"{casing}_encased_{tier}_{part}"
+                ENCASED_IDS[tier].append(f"{NS}:{name}")
+                w(f"{A}blockstates/{name}.json", json.loads(z.read(f"assets/create/blockstates/{casing}_{kind}.json")))
+                part_name = {"shaft": f"{NAMES[tier]} Shaft", "cogwheel": f"{NAMES[tier]} Cogwheel",
+                             "large_cogwheel": f"Large {NAMES[tier]} Cogwheel"}[part]
+                lang[f"block.{NS}.{name}"] = f"{casing.capitalize()} Encased {part_name}"
+                w(f"{D}{LOOT}/blocks/{name}.json", {"type": "minecraft:block", "pools": [{
+                    "rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"{NS}:{tier}_{part}"}],
+                    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+
+PARTS = [f"{NS}:{t}_{p}" for t in TIERS for p in ["shaft", "cogwheel", "large_cogwheel", "gearbox"]]
+ALL_ENCASED = [i for t in TIERS for i in ENCASED_IDS[t]]
+w(f"{RES}data/minecraft/{BTAGS}/mineable/pickaxe.json", {"replace": False, "values": PARTS + ALL_ENCASED})
+w(f"{RES}data/minecraft/{BTAGS}/mineable/axe.json", {"replace": False, "values": ALL_ENCASED})
+
 # ---------------------------------------------------------------- tiers and block tags
 CREATE_TIER1 = ["create:shaft", "create:cogwheel", "create:large_cogwheel", "create:gearbox",
                 "create:andesite_encased_shaft", "create:brass_encased_shaft",
@@ -167,7 +195,8 @@ for order, tier in enumerate(["andesite"] + TIERS, 1):
     lang[f"{NS}.tier.{NS}.{tier}"] = NAMES[tier]
     if tier != "andesite":
         w(f"{D}{BTAGS}/tiers/{tier}.json", {"replace": False, "values": [
-            f"{NS}:{tier}_shaft", f"{NS}:{tier}_cogwheel", f"{NS}:{tier}_large_cogwheel", f"{NS}:{tier}_gearbox"]})
+            f"{NS}:{tier}_shaft", f"{NS}:{tier}_cogwheel", f"{NS}:{tier}_large_cogwheel", f"{NS}:{tier}_gearbox"]
+            + ENCASED_IDS[tier]})
 
 ALL_ITEMS = [f"{NS}:{t}_{p}" for t in TIERS for p in ["shaft", "cogwheel", "large_cogwheel", "gearbox", "vertical_gearbox"]]
 w(f"{D}{ITAGS}/guide_catalysts.json", {"replace": False, "values": ALL_ITEMS})
