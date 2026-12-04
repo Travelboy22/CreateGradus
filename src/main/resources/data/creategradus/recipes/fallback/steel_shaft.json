@@ -1,0 +1,23 @@
+{
+  "conditions": [
+    {
+      "type": "forge:tag_empty",
+      "tag": "creategradus:ingredients/steel"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I",
+    "I"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "item": "creategradus:steel_shaft",
+    "count": 4
+  }
+}

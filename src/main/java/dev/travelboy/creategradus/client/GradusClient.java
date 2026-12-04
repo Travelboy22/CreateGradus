@@ -9,13 +9,13 @@ import dev.travelboy.creategradus.registry.GradusBlockEntities;
 import dev.travelboy.creategradus.registry.GradusBlocks;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.ModelEvent;
 
 public final class GradusClient {
 	private GradusClient() {}
@@ -53,7 +53,7 @@ public final class GradusClient {
 		var models = event.getModels();
 		for (Block block : GradusBlocks.simpleParts()) {
 			for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-				ModelResourceLocation loc = BlockModelShaper.stateToModelLocation(state);
+				ResourceLocation loc = BlockModelShaper.stateToModelLocation(state);
 				BakedModel model = models.get(loc);
 				if (model != null && !(model instanceof BracketedKineticBlockModel))
 					models.put(loc, new BracketedKineticBlockModel(model));

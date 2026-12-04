@@ -1,16 +1,15 @@
 package dev.travelboy.creategradus.book;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
@@ -20,12 +19,6 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
  * the milk buckets in a cake: the book is crafted and the catalyst stays in the crafting grid. Used for The Wright's
  * Gradus (a book plus any item tagged {@code creategradus:guide_catalysts}). The result is the Patchouli book
  * named by {@code "book"}.
- * <pre>
- * { "type": "creategradus:crafting_shapeless_keep_catalyst",
- *   "ingredients": [ {"item": "minecraft:book"}, {"tag": "creategradus:guide_catalysts"} ],
- *   "catalyst": {"tag": "creategradus:guide_catalysts"},
- *   "book": "creategradus:wrights_gradus" }
- * </pre>
  */
 public class KeepCatalystRecipe extends ShapelessRecipe {
 	final String group;
@@ -34,8 +27,8 @@ public class KeepCatalystRecipe extends ShapelessRecipe {
 	final NonNullList<Ingredient> ingredients;
 	final Ingredient catalyst;
 
-	public KeepCatalystRecipe(String group, CraftingBookCategory category, ResourceLocation book, NonNullList<Ingredient> ingredients, Ingredient catalyst) {
-		super(group, category, ItemStack.EMPTY, ingredients);
+	public KeepCatalystRecipe(ResourceLocation id, String group, CraftingBookCategory category, ResourceLocation book, NonNullList<Ingredient> ingredients, Ingredient catalyst) {
+		super(id, group, category, ItemStack.EMPTY, ingredients);
 		this.group = group;
 		this.category = category;
 		this.book = book;
@@ -49,19 +42,19 @@ public class KeepCatalystRecipe extends ShapelessRecipe {
 	}
 
 	@Override
-	public ItemStack assemble(CraftingInput input, net.minecraft.core.HolderLookup.Provider registries) {
+	public ItemStack assemble(CraftingContainer input, net.minecraft.core.RegistryAccess registries) {
 		return bookStack();
 	}
 
 	@Override
-	public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registries) {
+	public ItemStack getResultItem(net.minecraft.core.RegistryAccess registries) {
 		return bookStack();
 	}
 
 	@Override
-	public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+	public NonNullList<ItemStack> getRemainingItems(CraftingContainer input) {
 		NonNullList<ItemStack> remaining = super.getRemainingItems(input);
-		for (int i = 0; i < input.size(); i++) {
+		for (int i = 0; i < input.getContainerSize(); i++) {
 			ItemStack stack = input.getItem(i);
 			if (!stack.isEmpty() && catalyst.test(stack)) {
 				remaining.set(i, stack.copyWithCount(1));
@@ -77,46 +70,43 @@ public class KeepCatalystRecipe extends ShapelessRecipe {
 	}
 
 	public static class Serializer implements RecipeSerializer<KeepCatalystRecipe> {
-		private static final MapCodec<KeepCatalystRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-			Codec.STRING.optionalFieldOf("group", "").forGetter(r -> r.group),
-			CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(r -> r.category),
-			ResourceLocation.CODEC.fieldOf("book").forGetter(r -> r.book),
-			Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").flatXmap(list -> {
-				if (list.isEmpty()) return DataResult.error(() -> "No ingredients");
-				if (list.size() > 9) return DataResult.error(() -> "Too many ingredients");
-				return DataResult.success(NonNullList.of(Ingredient.EMPTY, list.toArray(Ingredient[]::new)));
-			}, DataResult::success).forGetter(r -> r.ingredients),
-			Ingredient.CODEC_NONEMPTY.fieldOf("catalyst").forGetter(r -> r.catalyst)
-		).apply(i, KeepCatalystRecipe::new));
-
-		private static final StreamCodec<RegistryFriendlyByteBuf, KeepCatalystRecipe> STREAM_CODEC = StreamCodec.of(
-			(buf, r) -> {
-				buf.writeUtf(r.group);
-				buf.writeEnum(r.category);
-				buf.writeVarInt(r.ingredients.size());
-				for (Ingredient ing : r.ingredients) Ingredient.CONTENTS_STREAM_CODEC.encode(buf, ing);
-				buf.writeResourceLocation(r.book);
-				Ingredient.CONTENTS_STREAM_CODEC.encode(buf, r.catalyst);
-			},
-			buf -> {
-				String group = buf.readUtf();
-				CraftingBookCategory category = buf.readEnum(CraftingBookCategory.class);
-				int n = buf.readVarInt();
-				NonNullList<Ingredient> ings = NonNullList.withSize(n, Ingredient.EMPTY);
-				for (int k = 0; k < n; k++) ings.set(k, Ingredient.CONTENTS_STREAM_CODEC.decode(buf));
-				ResourceLocation book = buf.readResourceLocation();
-				Ingredient catalyst = Ingredient.CONTENTS_STREAM_CODEC.decode(buf);
-				return new KeepCatalystRecipe(group, category, book, ings, catalyst);
-			});
-
 		@Override
-		public MapCodec<KeepCatalystRecipe> codec() {
-			return CODEC;
+		public KeepCatalystRecipe fromJson(ResourceLocation id, JsonObject json) {
+			String group = GsonHelper.getAsString(json, "group", "");
+			CraftingBookCategory category = CraftingBookCategory.CODEC.byName(GsonHelper.getAsString(json, "category", null), CraftingBookCategory.MISC);
+			JsonArray arr = GsonHelper.getAsJsonArray(json, "ingredients");
+			NonNullList<Ingredient> ings = NonNullList.create();
+			for (int i = 0; i < arr.size(); i++) {
+				Ingredient ing = Ingredient.fromJson(arr.get(i), false);
+				if (!ing.isEmpty()) ings.add(ing);
+			}
+			if (ings.isEmpty()) throw new JsonParseException("No ingredients");
+			if (ings.size() > 9) throw new JsonParseException("Too many ingredients");
+			ResourceLocation book = new ResourceLocation(GsonHelper.getAsString(json, "book"));
+			Ingredient catalyst = Ingredient.fromJson(json.get("catalyst"), false);
+			return new KeepCatalystRecipe(id, group, category, book, ings, catalyst);
 		}
 
 		@Override
-		public StreamCodec<RegistryFriendlyByteBuf, KeepCatalystRecipe> streamCodec() {
-			return STREAM_CODEC;
+		public KeepCatalystRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
+			String group = buf.readUtf();
+			CraftingBookCategory category = buf.readEnum(CraftingBookCategory.class);
+			int n = buf.readVarInt();
+			NonNullList<Ingredient> ings = NonNullList.withSize(n, Ingredient.EMPTY);
+			for (int k = 0; k < n; k++) ings.set(k, Ingredient.fromNetwork(buf));
+			ResourceLocation book = buf.readResourceLocation();
+			Ingredient catalyst = Ingredient.fromNetwork(buf);
+			return new KeepCatalystRecipe(id, group, category, book, ings, catalyst);
+		}
+
+		@Override
+		public void toNetwork(FriendlyByteBuf buf, KeepCatalystRecipe r) {
+			buf.writeUtf(r.group);
+			buf.writeEnum(r.category);
+			buf.writeVarInt(r.ingredients.size());
+			for (Ingredient ing : r.ingredients) ing.toNetwork(buf);
+			buf.writeResourceLocation(r.book);
+			r.catalyst.toNetwork(buf);
 		}
 	}
 }

@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "creategradus:ingredients/steel"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "creategradus:steel_cogwheel"
+    },
+    {
+      "tag": "creategradus:ingredients/steel"
+    }
+  ],
+  "result": {
+    "item": "creategradus:steel_large_cogwheel",
+    "count": 1
+  }
+}

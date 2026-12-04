@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "creategradus:ingredients/black_steel"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I",
+    "I"
+  ],
+  "key": {
+    "I": {
+      "tag": "creategradus:ingredients/black_steel"
+    }
+  },
+  "result": {
+    "item": "creategradus:black_steel_shaft",
+    "count": 4
+  }
+}

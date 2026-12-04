@@ -23,7 +23,6 @@ import dev.travelboy.creategradus.stall.StallReason;
 import dev.travelboy.creategradus.stall.StallState;
 import dev.travelboy.creategradus.tier.GoggleInfo;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -33,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * Lets a tier stall mark every block of the network overstressed, syncs the reason to clients, and adds the tier and
  * stall lines to the goggle overlay.
  */
-@Mixin(KineticBlockEntity.class)
+@Mixin(value = KineticBlockEntity.class, remap = false)
 public abstract class KineticBlockEntityMixin extends SmartBlockEntity implements GradusKinetic {
 	@Shadow protected boolean overStressed;
 	@Shadow protected float capacity;
@@ -89,13 +88,13 @@ public abstract class KineticBlockEntityMixin extends SmartBlockEntity implement
 	}
 
 	@Inject(method = "write", at = @At("TAIL"))
-	private void gradus$write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket, CallbackInfo ci) {
+	private void gradus$write(CompoundTag tag, boolean clientPacket, CallbackInfo ci) {
 		if (clientPacket && gradus$stall != null)
 			tag.put("GradusStall", gradus$stall.toTag());
 	}
 
 	@Inject(method = "read", at = @At("TAIL"))
-	private void gradus$read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket, CallbackInfo ci) {
+	private void gradus$read(CompoundTag tag, boolean clientPacket, CallbackInfo ci) {
 		if (!clientPacket)
 			return;
 		gradus$stall = tag.contains("GradusStall") ? StallReason.fromTag(tag.getCompound("GradusStall")) : null;

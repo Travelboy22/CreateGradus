@@ -13,19 +13,20 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 
 import dev.travelboy.creategradus.CreateGradus;
-import dev.travelboy.creategradus.network.TierSyncPayload;
+import dev.travelboy.creategradus.network.GradusPackets;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
-import net.neoforged.neoforge.event.TagsUpdatedEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.event.TagsUpdatedEvent;
+import net.minecraftforge.network.PacketDistributor;
 
 /**
  * All transmission tiers from datapacks ({@code data/<namespace>/gradus/tiers/*.json}). The server loads them;
@@ -50,11 +51,9 @@ public final class Tiers extends SimpleJsonResourceReloadListener {
 	}
 
 	public static void onDatapackSync(OnDatapackSyncEvent event) {
-		TierSyncPayload payload = new TierSyncPayload(rawJson);
-		if (event.getPlayer() != null)
-			PacketDistributor.sendToPlayer(event.getPlayer(), payload);
-		else
-			PacketDistributor.sendToAllPlayers(payload);
+		GradusPackets.TierSync msg = new GradusPackets.TierSync(rawJson);
+		ServerPlayer player = event.getPlayer();
+		GradusPackets.CHANNEL.send(player != null ? PacketDistributor.PLAYER.with(() -> player) : PacketDistributor.ALL.noArg(), msg);
 	}
 
 	public static void onTagsUpdated(TagsUpdatedEvent event) {

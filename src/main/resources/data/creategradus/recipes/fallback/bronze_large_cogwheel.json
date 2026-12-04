@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:tag_empty",
+      "tag": "creategradus:ingredients/bronze"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "creategradus:bronze_shaft"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    }
+  ],
+  "result": {
+    "item": "creategradus:bronze_large_cogwheel",
+    "count": 1
+  }
+}

@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
  * Checks every network against the tier limits of its parts whenever its stress or capacity is recalculated (and
  * every few ticks from its members). A network that breaks a limit is pushed to its members as overstressed.
  */
-@Mixin(KineticNetwork.class)
+@Mixin(value = KineticNetwork.class, remap = false)
 public abstract class KineticNetworkMixin implements GradusNetwork {
 	@Shadow public Map<KineticBlockEntity, Float> members;
 	@Shadow private float currentCapacity;

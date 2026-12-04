@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "creategradus:wrought_iron_vertical_gearbox"
+    }
+  ],
+  "result": {
+    "item": "creategradus:wrought_iron_gearbox",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#forge:ingots/wrought_iron",
+      "required": false
+    },
+    {
+      "id": "tfc:metal/ingot/wrought_iron",
+      "required": false
+    }
+  ]
+}

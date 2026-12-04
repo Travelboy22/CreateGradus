@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:tag_empty",
+      "tag": "creategradus:ingredients/wrought_iron"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "creategradus:wrought_iron_shaft"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "result": {
+    "item": "creategradus:wrought_iron_large_cogwheel",
+    "count": 1
+  }
+}

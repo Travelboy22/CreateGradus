@@ -1,6 +1,6 @@
 package dev.travelboy.creategradus;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /** Server config ({@code <world>/serverconfig/creategradus-server.toml}). The tiers themselves are datapack files. */
 public final class GradusConfig {
@@ -11,14 +11,14 @@ public final class GradusConfig {
 		CAPACITY
 	}
 
-	public static final ModConfigSpec SPEC;
-	public static final ModConfigSpec.BooleanValue LIMIT_SPEED;
-	public static final ModConfigSpec.BooleanValue LIMIT_STRESS;
-	public static final ModConfigSpec.EnumValue<StressBasis> STRESS_BASIS;
-	public static final ModConfigSpec.IntValue CHECK_INTERVAL;
+	public static final ForgeConfigSpec SPEC;
+	public static final ForgeConfigSpec.BooleanValue LIMIT_SPEED;
+	public static final ForgeConfigSpec.BooleanValue LIMIT_STRESS;
+	public static final ForgeConfigSpec.EnumValue<StressBasis> STRESS_BASIS;
+	public static final ForgeConfigSpec.IntValue CHECK_INTERVAL;
 
 	static {
-		ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+		ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
 		b.comment("Create: Gradus. Tier limits are datapack files in data/<namespace>/gradus/tiers/*.json;",
 			"which blocks belong to a tier is set there and by the block tags creategradus:tiers/<tier>.").push("limits");
 		LIMIT_SPEED = b.comment("Stall a network when a part turns faster than its tier's max_rpm.")

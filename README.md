@@ -1,14 +1,15 @@
-# Create: Gradus (NeoForge 1.21.1)
+# Create: Gradus (Forge 1.20.1)
 
 A [Create](https://github.com/Creators-of-Create/Create) add-on that puts kinetic transmission into tiers, in the
-spirit of Greate. Requires Create 6.0.10 and [Patchouli](https://modrinth.com/mod/patchouli).
+spirit of Greate. Requires Create 6.0.8 and [Patchouli](https://modrinth.com/mod/patchouli).
 
 Every shaft, cogwheel and gearbox has a **tier**, and each tier has a **top speed** and a **stress limit**. When any
 part of a network turns faster than its tier allows, or the network's stress is more than a part's tier can take,
 the **whole network stalls**, exactly like an overstressed network. Nothing breaks: upgrade the weak part (or slow
 down, or take load off) and the network starts again by itself.
 
-This branch is the **Minecraft 1.21.1 / NeoForge** version, built against **Create 6.0.10**.
+This branch is the **Minecraft 1.20.1 / Forge** version, built against **Create 6.0.8**. The 1.21.1 / NeoForge
+version is on the `1.21.1` branch.
 
 ## Tiers (defaults)
 
@@ -42,7 +43,7 @@ This branch is the **Minecraft 1.21.1 / NeoForge** version, built against **Crea
   optional, block ids and `#tags`, default `#creategradus:tiers/<name>`. Add as many tiers as you like.
 - **Block tags** `creategradus:tiers/<tier>` decide which blocks are in a tier. Any kinetic block can be added, for
   example a generator or another mod's gearbox.
-- **Recipes** use the item tags `creategradus:ingredients/<tier>` (by default `c:ingots/<metal>` and
+- **Recipes** use the item tags `creategradus:ingredients/<tier>` (by default `forge:ingots/<metal>` and
   `tfc:metal/ingot/<metal>`). If a tag is empty, fallback recipes (`creategradus:fallback/...`) use copper ingots,
   iron ingots, iron blocks and netherite scrap.
 - **Server config** (`creategradus-server.toml`): `limitSpeed`, `limitStress`, `stressBasis` (LOAD or CAPACITY),
@@ -58,7 +59,7 @@ are gated by advancements (craft a metal part, see a network stall, get it runni
 
 `gradlew build` makes the jar; `gradlew runGameTestServer` runs 15 GameTests (speed and stress limits, cog
 step-ups, gearboxes, clearing a stall by slowing down, upgrading or removing load, and a datapack tier override).
-`python tools/gen_assets.py 1.21.1` and `python tools/gen_book.py 1.21.1` regenerate the assets, data and book.
+`python tools/gen_assets.py 1.20.1` and `python tools/gen_book.py 1.20.1` regenerate the assets, data and book.
 
 ## Credits
 

@@ -34,9 +34,9 @@ public record StallReason(Kind kind, ResourceLocation tier, ResourceLocation blo
 		}
 		ResourceLocation tier = ResourceLocation.tryParse(t.getString("Tier"));
 		ResourceLocation block = ResourceLocation.tryParse(t.getString("Block"));
-		BlockPos pos = NbtUtils.readBlockPos(t, "Pos").orElse(BlockPos.ZERO);
-		return new StallReason(kind, tier == null ? ResourceLocation.withDefaultNamespace("missing") : tier,
-			block == null ? ResourceLocation.withDefaultNamespace("air") : block, pos, t.getFloat("Value"), t.getFloat("Limit"));
+		BlockPos pos = t.contains("Pos") ? NbtUtils.readBlockPos(t.getCompound("Pos")) : BlockPos.ZERO;
+		return new StallReason(kind, tier == null ? new ResourceLocation("missing") : tier,
+			block == null ? new ResourceLocation("air") : block, pos, t.getFloat("Value"), t.getFloat("Limit"));
 	}
 
 	/** Same cause (ignores small changes of the measured value). */

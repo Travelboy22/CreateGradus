@@ -1,0 +1,25 @@
+{
+  "conditions": [
+    {
+      "type": "forge:tag_empty",
+      "tag": "creategradus:ingredients/steel"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "creategradus:steel_shaft"
+    },
+    {
+      "item": "minecraft:iron_block"
+    },
+    {
+      "item": "minecraft:iron_block"
+    }
+  ],
+  "result": {
+    "item": "creategradus:steel_large_cogwheel",
+    "count": 1
+  }
+}

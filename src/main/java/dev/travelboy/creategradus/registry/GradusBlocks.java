@@ -19,9 +19,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 /**
  * For every metal tier: a shaft, a cogwheel, a large cogwheel and a gearbox (with its vertical gearbox item).
@@ -29,16 +29,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * {@code <tier>_vertical_gearbox}.
  */
 public final class GradusBlocks {
-	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CreateGradus.MOD_ID);
-	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CreateGradus.MOD_ID);
+	public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, CreateGradus.MOD_ID);
+	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, CreateGradus.MOD_ID);
 
-	public static final Map<PartTier, DeferredBlock<TieredShaftBlock>> SHAFTS = new EnumMap<>(PartTier.class);
-	public static final Map<PartTier, DeferredBlock<TieredCogwheelBlock>> COGWHEELS = new EnumMap<>(PartTier.class);
-	public static final Map<PartTier, DeferredBlock<TieredCogwheelBlock>> LARGE_COGWHEELS = new EnumMap<>(PartTier.class);
-	public static final Map<PartTier, DeferredBlock<TieredGearboxBlock>> GEARBOXES = new EnumMap<>(PartTier.class);
-	public static final Map<PartTier, DeferredItem<Item>> VERTICAL_GEARBOXES = new EnumMap<>(PartTier.class);
+	public static final Map<PartTier, RegistryObject<TieredShaftBlock>> SHAFTS = new EnumMap<>(PartTier.class);
+	public static final Map<PartTier, RegistryObject<TieredCogwheelBlock>> COGWHEELS = new EnumMap<>(PartTier.class);
+	public static final Map<PartTier, RegistryObject<TieredCogwheelBlock>> LARGE_COGWHEELS = new EnumMap<>(PartTier.class);
+	public static final Map<PartTier, RegistryObject<TieredGearboxBlock>> GEARBOXES = new EnumMap<>(PartTier.class);
+	public static final Map<PartTier, RegistryObject<Item>> VERTICAL_GEARBOXES = new EnumMap<>(PartTier.class);
 	/** Every item, in creative tab order. */
-	public static final List<DeferredItem<? extends Item>> TAB_ORDER = new ArrayList<>();
+	public static final List<RegistryObject<? extends Item>> TAB_ORDER = new ArrayList<>();
 
 	static {
 		for (PartTier tier : PartTier.values()) {
@@ -52,7 +52,7 @@ public final class GradusBlocks {
 			var shaft = BLOCKS.register(t + "_shaft", () -> new TieredShaftBlock(tier, part(color)));
 			var cog = BLOCKS.register(t + "_cogwheel", () -> new TieredCogwheelBlock(tier, false, part(color)));
 			var large = BLOCKS.register(t + "_large_cogwheel", () -> new TieredCogwheelBlock(tier, true, part(color)));
-			DeferredItem<Item>[] vertical = new DeferredItem[1];
+			RegistryObject<Item>[] vertical = new RegistryObject[1];
 			var gearbox = BLOCKS.register(t + "_gearbox", () -> new TieredGearboxBlock(tier, () -> vertical[0].get(),
 				BlockBehaviour.Properties.of().mapColor(color).sound(SoundType.METAL).strength(2f, 6f).noOcclusion()));
 			SHAFTS.put(tier, shaft);
@@ -87,7 +87,7 @@ public final class GradusBlocks {
 	}
 
 	public static Block[] gearboxes() {
-		return GEARBOXES.values().stream().map(DeferredBlock::get).toArray(Block[]::new);
+		return GEARBOXES.values().stream().map(RegistryObject::get).toArray(Block[]::new);
 	}
 
 	private GradusBlocks() {}

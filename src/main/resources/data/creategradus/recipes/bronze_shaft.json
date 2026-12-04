@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "creategradus:ingredients/bronze"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I",
+    "I"
+  ],
+  "key": {
+    "I": {
+      "tag": "creategradus:ingredients/bronze"
+    }
+  },
+  "result": {
+    "item": "creategradus:bronze_shaft",
+    "count": 4
+  }
+}

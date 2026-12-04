@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#forge:ingots/bronze",
+      "required": false
+    },
+    {
+      "id": "tfc:metal/ingot/bronze",
+      "required": false
+    }
+  ]
+}

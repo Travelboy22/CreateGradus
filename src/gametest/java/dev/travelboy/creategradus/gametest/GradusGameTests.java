@@ -23,8 +23,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Dev-only tests (not in the mod jar), with the default tiers: andesite 64 RPM / 2,048 SU, bronze 96 / 4,096,
@@ -266,7 +266,7 @@ public class GradusGameTests {
 		Map<ResourceLocation, String> saved = Map.copyOf(Tiers.rawForTests());
 		// A pack makes Create's shaft a 200 RPM tier by listing it directly, at a higher order than andesite.
 		java.util.Map<ResourceLocation, String> raw = new java.util.HashMap<>(saved);
-		raw.put(ResourceLocation.fromNamespaceAndPath("testpack", "fast"),
+		raw.put(new ResourceLocation("testpack", "fast"),
 			"{\"order\": 99, \"max_rpm\": 200, \"blocks\": [\"create:shaft\"]}");
 		Tiers.load(raw);
 		motor(h, 128);

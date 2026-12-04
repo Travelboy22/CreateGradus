@@ -50,7 +50,7 @@ public record Tier(int order, float maxRpm, float maxStress, Optional<String> na
 	public MutableComponent displayName(ResourceLocation id) {
 		MutableComponent c = name.<MutableComponent>map(Component::literal)
 			.orElseGet(() -> Component.translatable("creategradus.tier." + id.getNamespace() + "." + id.getPath()));
-		color.flatMap(hex -> TextColor.parseColor(hex).result()).ifPresent(tc -> c.withStyle(s -> s.withColor(tc)));
+		color.map(TextColor::parseColor).ifPresent(tc -> c.withStyle(s -> s.withColor(tc)));
 		return c;
 	}
 }
