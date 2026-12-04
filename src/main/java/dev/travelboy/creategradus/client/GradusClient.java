@@ -32,6 +32,8 @@ public final class GradusClient {
 
 	public static void init(IEventBus modBus) {
 		GradusPartials.init();
+		BookFlags.init();
+		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BookFlags::onRecipesUpdated);
 		modBus.addListener(GradusClient::registerRenderers);
 		modBus.addListener(GradusClient::clientSetup);
 		modBus.addListener(GradusClient::wrapModels);

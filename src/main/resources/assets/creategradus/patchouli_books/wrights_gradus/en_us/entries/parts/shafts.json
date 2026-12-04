@@ -11,22 +11,42 @@
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:bronze_shaft",
-      "recipe2": "creategradus:fallback/bronze_shaft"
+      "flag": "creategradus:main_bronze"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/bronze_shaft",
+      "flag": "!creategradus:main_bronze"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:wrought_iron_shaft",
-      "recipe2": "creategradus:fallback/wrought_iron_shaft"
+      "flag": "creategradus:main_wrought_iron"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/wrought_iron_shaft",
+      "flag": "!creategradus:main_wrought_iron"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:steel_shaft",
-      "recipe2": "creategradus:fallback/steel_shaft"
+      "flag": "creategradus:main_steel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/steel_shaft",
+      "flag": "!creategradus:main_steel"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:black_steel_shaft",
-      "recipe2": "creategradus:fallback/black_steel_shaft"
+      "flag": "creategradus:main_black_steel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/black_steel_shaft",
+      "flag": "!creategradus:main_black_steel"
     }
   ]
 }

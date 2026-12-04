@@ -111,7 +111,12 @@ def entry(cat, key, name, ic, sortnum, texts, crafting=(), advancement=None, spo
         pages.append({"type": "patchouli:text", "text": f"{base}.p{i}"})
     for r in crafting:
         if isinstance(r, tuple):
-            pages.append({"type": "patchouli:crafting", "recipe": r[0], "recipe2": r[1]})
+            # (main recipe, fallback recipe, tier): only one of the two loads, so each gets its own page behind the
+            # config flag creategradus:main_<tier>, which the mod sets from the recipes the client has. That way
+            # Patchouli never looks up (and warns about) the recipe that didn't load.
+            main, fallback, tier = r
+            pages.append({"type": "patchouli:crafting", "recipe": main, "flag": f"{NS}:main_{tier}"})
+            pages.append({"type": "patchouli:crafting", "recipe": fallback, "flag": f"!{NS}:main_{tier}"})
         else:
             pages.append({"type": "patchouli:crafting", "recipe": r})
     e = {"name": base, "icon": ic, "category": f"{NS}:{cat}", "sortnum": sortnum, "pages": pages}
@@ -154,10 +159,10 @@ TIERS = ["bronze", "wrought_iron", "steel", "black_steel"]
 NAMES = {"bronze": "Bronze", "wrought_iron": "Wrought Iron", "steel": "Steel", "black_steel": "Black Steel"}
 entry("parts", "shafts", "Shafts", f"{NS}:bronze_shaft", 0, [
     "Metal shafts work like Create's shaft, with the limits of their tier. Brackets fit them too.$(br2)Andesite and brass casings work on them as on Create's parts, and an encased metal shaft keeps its tier. A metal girder doesn't fit: that would make it an andesite shaft again.",
-], crafting=[(f"{NS}:{t}_shaft", f"{NS}:fallback/{t}_shaft") for t in TIERS])
+], crafting=[(f"{NS}:{t}_shaft", f"{NS}:fallback/{t}_shaft", t) for t in TIERS])
 entry("parts", "cogwheels", "Cogwheels", f"{NS}:bronze_cogwheel", 1, [
     "Small and large cogwheels mesh with each other and with Create's own, of any tier. Each cog is checked at its own speed, so the fast side of a step-up needs the stronger cog. Casings work on them too, and they keep their tier.",
-], crafting=[(f"{NS}:{pre}{t}_{part}", f"{NS}:fallback/{t}_{part}") for t in TIERS for part in ["cogwheel", "large_cogwheel"]
+], crafting=[(f"{NS}:{pre}{t}_{part}", f"{NS}:fallback/{t}_{part}", t) for t in TIERS for part in ["cogwheel", "large_cogwheel"]
               for pre in [""]])
 entry("parts", "gearboxes", "Gearboxes", f"{NS}:bronze_gearbox", 2, [
     "A metal gearbox turns rotation around corners like Create's, with the limits of its tier. Craft the vertical one from the gearbox, and back.",
