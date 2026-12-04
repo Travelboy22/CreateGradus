@@ -1,0 +1,32 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.parts.shafts",
+  "icon": "creategradus:bronze_shaft",
+  "category": "creategradus:parts",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.parts.shafts.p1"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:bronze_shaft",
+      "recipe2": "creategradus:fallback/bronze_shaft"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:wrought_iron_shaft",
+      "recipe2": "creategradus:fallback/wrought_iron_shaft"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:steel_shaft",
+      "recipe2": "creategradus:fallback/steel_shaft"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:black_steel_shaft",
+      "recipe2": "creategradus:fallback/black_steel_shaft"
+    }
+  ]
+}

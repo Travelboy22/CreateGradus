@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CBC",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "item": "create:andesite_casing"
+    },
+    "C": {
+      "item": "creategradus:wrought_iron_cogwheel"
+    }
+  },
+  "result": {
+    "id": "creategradus:wrought_iron_gearbox",
+    "count": 1
+  }
+}

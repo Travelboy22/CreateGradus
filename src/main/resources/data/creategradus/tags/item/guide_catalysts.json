@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "creategradus:bronze_shaft",
+    "creategradus:bronze_cogwheel",
+    "creategradus:bronze_large_cogwheel",
+    "creategradus:bronze_gearbox",
+    "creategradus:bronze_vertical_gearbox",
+    "creategradus:wrought_iron_shaft",
+    "creategradus:wrought_iron_cogwheel",
+    "creategradus:wrought_iron_large_cogwheel",
+    "creategradus:wrought_iron_gearbox",
+    "creategradus:wrought_iron_vertical_gearbox",
+    "creategradus:steel_shaft",
+    "creategradus:steel_cogwheel",
+    "creategradus:steel_large_cogwheel",
+    "creategradus:steel_gearbox",
+    "creategradus:steel_vertical_gearbox",
+    "creategradus:black_steel_shaft",
+    "creategradus:black_steel_cogwheel",
+    "creategradus:black_steel_large_cogwheel",
+    "creategradus:black_steel_gearbox",
+    "creategradus:black_steel_vertical_gearbox"
+  ]
+}

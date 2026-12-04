@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "creategradus:ingredients/steel"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "creategradus:steel_shaft"
+    },
+    {
+      "tag": "creategradus:ingredients/steel"
+    },
+    {
+      "tag": "creategradus:ingredients/steel"
+    }
+  ],
+  "result": {
+    "id": "creategradus:steel_large_cogwheel",
+    "count": 1
+  }
+}

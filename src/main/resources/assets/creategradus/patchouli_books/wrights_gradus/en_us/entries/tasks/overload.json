@@ -1,0 +1,17 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.tasks.overload",
+  "icon": "create:stressometer",
+  "category": "creategradus:tasks",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.tasks.overload.p1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.tasks.overload.p2"
+    }
+  ],
+  "advancement": "creategradus:tutorials/metalwork/metal_part"
+}

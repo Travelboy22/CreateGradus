@@ -1,0 +1,25 @@
+{
+  "parent": "creategradus:root",
+  "display": {
+    "icon": {
+      "id": "create:stressometer"
+    },
+    "title": {
+      "translate": "advancements.creategradus.network_stalled.title"
+    },
+    "description": {
+      "translate": "advancements.creategradus.network_stalled.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "event": {
+      "trigger": "creategradus:gradus",
+      "conditions": {
+        "event": "network_stalled"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "creategradus:steel_shaft",
+    "creategradus:steel_cogwheel",
+    "creategradus:steel_large_cogwheel",
+    "creategradus:steel_gearbox"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "creategradus:ingredients/black_steel"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "creategradus:black_steel_cogwheel"
+    },
+    {
+      "tag": "creategradus:ingredients/black_steel"
+    }
+  ],
+  "result": {
+    "id": "creategradus:black_steel_large_cogwheel",
+    "count": 1
+  }
+}

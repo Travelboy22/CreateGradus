@@ -1,0 +1,16 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.tiers.stress",
+  "icon": "create:stressometer",
+  "category": "creategradus:tiers",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.tiers.stress.p1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.tiers.stress.p2"
+    }
+  ]
+}

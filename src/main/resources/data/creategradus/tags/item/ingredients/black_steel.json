@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ingots/black_steel",
+      "required": false
+    },
+    {
+      "id": "tfc:metal/ingot/black_steel",
+      "required": false
+    }
+  ]
+}

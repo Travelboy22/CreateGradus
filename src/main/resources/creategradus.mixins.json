@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.travelboy.creategradus.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "KineticBlockEntityMixin",
+    "KineticNetworkMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "book.creategradus.wrights_gradus.name",
+  "landing_text": "book.creategradus.wrights_gradus.landing",
+  "subtitle": "book.creategradus.wrights_gradus.subtitle",
+  "use_resource_pack": true,
+  "i18n": true,
+  "dont_generate_book": false,
+  "creative_tab": "creategradus:main",
+  "model": "creategradus:wrights_gradus",
+  "book_texture": "patchouli:textures/gui/book_gray.png",
+  "nameplate_color": "D08A45",
+  "header_color": "2B2B30",
+  "link_color": "3F6E9A",
+  "link_hover_color": "7FA9CF",
+  "progress_bar_color": "D08A45",
+  "progress_bar_background": "4A4A52",
+  "macros": {
+    "$(item)": "$(#8A5420)"
+  },
+  "advancements_tab": "creategradus:root",
+  "show_progress": true,
+  "version": 1
+}

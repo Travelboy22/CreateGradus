@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "creategradus:block/wrought_iron/gearbox",
+      "x": 90,
+      "y": 90,
+      "uvlock": true
+    },
+    "axis=y": {
+      "model": "creategradus:block/wrought_iron/gearbox",
+      "uvlock": true
+    },
+    "axis=z": {
+      "model": "creategradus:block/wrought_iron/gearbox",
+      "x": 90,
+      "y": 180,
+      "uvlock": true
+    }
+  }
+}

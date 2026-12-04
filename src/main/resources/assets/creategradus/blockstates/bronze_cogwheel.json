@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "creategradus:block/bronze/cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "creategradus:block/bronze/cogwheel"
+    },
+    "axis=z": {
+      "model": "creategradus:block/bronze/cogwheel",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

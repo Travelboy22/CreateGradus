@@ -1,0 +1,12 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.parts.metals",
+  "icon": "minecraft:iron_ingot",
+  "category": "creategradus:parts",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.parts.metals.p1"
+    }
+  ]
+}

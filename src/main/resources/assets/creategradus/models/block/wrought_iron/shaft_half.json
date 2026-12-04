@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/shaft_half",
+  "textures": {
+    "0": "creategradus:block/wrought_iron/axis",
+    "1": "creategradus:block/wrought_iron/axis_top",
+    "particle": "creategradus:block/wrought_iron/axis"
+  }
+}

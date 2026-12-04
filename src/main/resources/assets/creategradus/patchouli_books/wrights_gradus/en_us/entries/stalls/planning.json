@@ -1,0 +1,16 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.stalls.planning",
+  "icon": "creategradus:wrought_iron_gearbox",
+  "category": "creategradus:stalls",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.stalls.planning.p1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.stalls.planning.p2"
+    }
+  ]
+}

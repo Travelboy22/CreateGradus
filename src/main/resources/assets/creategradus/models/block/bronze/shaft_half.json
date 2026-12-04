@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/shaft_half",
+  "textures": {
+    "0": "creategradus:block/bronze/axis",
+    "1": "creategradus:block/bronze/axis_top",
+    "particle": "creategradus:block/bronze/axis"
+  }
+}

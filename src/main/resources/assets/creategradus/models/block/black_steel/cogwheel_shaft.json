@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/cogwheel_shaft",
+  "textures": {
+    "0": "creategradus:block/black_steel/axis_top",
+    "1": "creategradus:block/black_steel/cogwheel_axis",
+    "particle": "creategradus:block/black_steel/axis_top"
+  }
+}

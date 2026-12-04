@@ -1,0 +1,52 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.parts.cogwheels",
+  "icon": "creategradus:bronze_cogwheel",
+  "category": "creategradus:parts",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.parts.cogwheels.p1"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:bronze_cogwheel",
+      "recipe2": "creategradus:fallback/bronze_cogwheel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:bronze_large_cogwheel",
+      "recipe2": "creategradus:fallback/bronze_large_cogwheel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:wrought_iron_cogwheel",
+      "recipe2": "creategradus:fallback/wrought_iron_cogwheel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:wrought_iron_large_cogwheel",
+      "recipe2": "creategradus:fallback/wrought_iron_large_cogwheel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:steel_cogwheel",
+      "recipe2": "creategradus:fallback/steel_cogwheel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:steel_large_cogwheel",
+      "recipe2": "creategradus:fallback/steel_large_cogwheel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:black_steel_cogwheel",
+      "recipe2": "creategradus:fallback/black_steel_cogwheel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:black_steel_large_cogwheel",
+      "recipe2": "creategradus:fallback/black_steel_large_cogwheel"
+    }
+  ]
+}

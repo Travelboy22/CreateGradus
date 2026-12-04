@@ -1,0 +1,28 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.parts.gearboxes",
+  "icon": "creategradus:bronze_gearbox",
+  "category": "creategradus:parts",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.parts.gearboxes.p1"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:bronze_gearbox"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:wrought_iron_gearbox"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:steel_gearbox"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:black_steel_gearbox"
+    }
+  ]
+}

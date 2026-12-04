@@ -1,0 +1,34 @@
+{
+  "parent": "creategradus:root",
+  "display": {
+    "icon": {
+      "id": "creategradus:bronze_shaft"
+    },
+    "title": {
+      "translate": "advancements.creategradus.metal_part.title"
+    },
+    "description": {
+      "translate": "advancements.creategradus.metal_part.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#creategradus:metal_parts"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "creategradus:tutorials/metalwork"
+    ]
+  }
+}

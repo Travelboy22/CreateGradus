@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "creategradus:wrought_iron_shaft",
+    "creategradus:wrought_iron_cogwheel",
+    "creategradus:wrought_iron_large_cogwheel",
+    "creategradus:wrought_iron_gearbox"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.tasks.metalwork",
+  "icon": "creategradus:bronze_shaft",
+  "category": "creategradus:tasks",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.tasks.metalwork.p1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.tasks.metalwork.p2"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/gearbox/item_vertical",
+  "textures": {
+    "0": "creategradus:block/bronze/axis",
+    "1": "creategradus:block/bronze/axis_top",
+    "gearbox_top": "creategradus:block/bronze/casing",
+    "gearbox": "creategradus:block/bronze/gearbox",
+    "particle": "creategradus:block/bronze/casing"
+  }
+}

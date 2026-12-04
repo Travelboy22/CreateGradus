@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "creategradus:bronze_vertical_gearbox"
+    }
+  ],
+  "result": {
+    "id": "creategradus:bronze_gearbox",
+    "count": 1
+  }
+}

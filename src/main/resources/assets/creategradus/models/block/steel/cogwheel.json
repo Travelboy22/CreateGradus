@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/cogwheel",
+  "textures": {
+    "0": "creategradus:block/steel/cogwheel_axis",
+    "3": "creategradus:block/steel/axis_top",
+    "1_2": "creategradus:block/steel/cogwheel",
+    "particle": "creategradus:block/steel/cogwheel"
+  }
+}

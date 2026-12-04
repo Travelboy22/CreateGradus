@@ -1,0 +1,16 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.stalls.pack_makers",
+  "icon": "minecraft:knowledge_book",
+  "category": "creategradus:stalls",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.stalls.pack_makers.p1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.stalls.pack_makers.p2"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/gearbox/item_vertical",
+  "textures": {
+    "0": "creategradus:block/wrought_iron/axis",
+    "1": "creategradus:block/wrought_iron/axis_top",
+    "gearbox_top": "creategradus:block/wrought_iron/casing",
+    "gearbox": "creategradus:block/wrought_iron/gearbox",
+    "particle": "creategradus:block/wrought_iron/casing"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "creategradus:tutorials/overload/network_stalled",
+  "display": {
+    "icon": {
+      "id": "creategradus:wrought_iron_cogwheel"
+    },
+    "title": {
+      "translate": "advancements.creategradus.stall_cleared.title"
+    },
+    "description": {
+      "translate": "advancements.creategradus.stall_cleared.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "event": {
+      "trigger": "creategradus:gradus",
+      "conditions": {
+        "event": "stall_cleared"
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "creategradus:tutorials/overload"
+    ]
+  }
+}

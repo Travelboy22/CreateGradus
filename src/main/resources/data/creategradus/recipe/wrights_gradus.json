@@ -1,0 +1,16 @@
+{
+  "type": "creategradus:crafting_shapeless_keep_catalyst",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "tag": "creategradus:guide_catalysts"
+    }
+  ],
+  "catalyst": {
+    "tag": "creategradus:guide_catalysts"
+  },
+  "book": "creategradus:wrights_gradus"
+}

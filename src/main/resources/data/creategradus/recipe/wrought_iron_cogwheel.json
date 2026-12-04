@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "creategradus:ingredients/wrought_iron"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "creategradus:wrought_iron_shaft"
+    },
+    {
+      "tag": "creategradus:ingredients/wrought_iron"
+    }
+  ],
+  "result": {
+    "id": "creategradus:wrought_iron_cogwheel",
+    "count": 1
+  }
+}

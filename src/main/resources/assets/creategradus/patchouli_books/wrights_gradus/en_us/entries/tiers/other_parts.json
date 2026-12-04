@@ -1,0 +1,16 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.tiers.other_parts",
+  "icon": "create:belt_connector",
+  "category": "creategradus:tiers",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.tiers.other_parts.p1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.tiers.other_parts.p2"
+    }
+  ]
+}

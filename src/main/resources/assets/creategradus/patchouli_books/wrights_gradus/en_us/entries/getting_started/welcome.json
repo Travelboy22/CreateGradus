@@ -1,0 +1,17 @@
+{
+  "name": "book.creategradus.wrights_gradus.entry.getting_started.welcome",
+  "icon": "creategradus:bronze_cogwheel",
+  "category": "creategradus:getting_started",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "creategradus:bronze_cogwheel",
+      "text": "book.creategradus.wrights_gradus.entry.getting_started.welcome.spotlight"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.getting_started.welcome.p1"
+    }
+  ]
+}
