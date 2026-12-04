@@ -14,7 +14,7 @@ This branch is the **Minecraft 1.21.1 / NeoForge** version, built against **Crea
 
 | Tier | Parts | Top speed | Stress limit |
 |---|---|---|---|
-| Andesite | Create's own shaft, cogwheels, gearbox, encased shafts and cogs, belts, chain drives, clutch, gearshifts, speed controller, chain conveyor | 64 RPM | 2,048 SU |
+| Andesite | Create's own shaft, cogwheels, gearbox, encased shafts and cogs, girder shafts, belts, chain drives, clutch, gearshifts, speed controller, chain conveyor | 64 RPM | 2,048 SU |
 | Bronze | Bronze Shaft, Cogwheel, Large Cogwheel, Gearbox | 96 RPM | 4,096 SU |
 | Wrought Iron | Wrought Iron parts | 128 RPM | 8,192 SU |
 | Steel | Steel parts | 192 RPM | 16,384 SU |
@@ -27,8 +27,11 @@ This branch is the **Minecraft 1.21.1 / NeoForge** version, built against **Crea
 - **Engineer's Goggles** show a part's tier, its speed against the top speed and the network stress against the
   limit; on a stalled network they name the part, its position and the limit it broke. Item tooltips show the
   tier and limits.
-- Metal shafts can't be encased (a casing would turn them into an andesite shaft). A metal shaft placed in front of a
-  steam engine stays a metal shaft (Create's powered shaft has no tier).
+- Metal shafts, cogwheels and large cogwheels can be encased with andesite or brass casing, like Create's, and keep
+  their tier (`<casing>_encased_<tier>_<part>`, for example `brass_encased_steel_shaft`). A wrench (sneaking) takes the
+  casing off again. Metal gearboxes show shaft ends in their own metal.
+- Create's metal girder can't be put on a metal shaft (Create's girder shaft is an andesite part). A metal shaft
+  placed in front of a steam engine stays a metal shaft (Create's powered shaft has no tier).
 
 ## For modpacks (datapacks and KubeJS)
 

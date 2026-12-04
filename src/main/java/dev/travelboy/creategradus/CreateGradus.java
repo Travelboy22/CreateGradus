@@ -17,6 +17,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -40,6 +41,7 @@ public class CreateGradus {
 		container.registerConfig(ModConfig.Type.SERVER, GradusConfig.SPEC);
 
 		modBus.addListener(TierSyncPayload::register);
+		modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(GradusBlocks::registerEncasing));
 		NeoForge.EVENT_BUS.addListener(Tiers::onAddReloadListeners);
 		NeoForge.EVENT_BUS.addListener(Tiers::onDatapackSync);
 		NeoForge.EVENT_BUS.addListener(Tiers::onTagsUpdated);

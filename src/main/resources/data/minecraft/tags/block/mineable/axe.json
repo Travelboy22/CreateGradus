@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "creategradus:andesite_encased_bronze_shaft",
+    "creategradus:andesite_encased_bronze_cogwheel",
+    "creategradus:andesite_encased_bronze_large_cogwheel",
+    "creategradus:brass_encased_bronze_shaft",
+    "creategradus:brass_encased_bronze_cogwheel",
+    "creategradus:brass_encased_bronze_large_cogwheel",
+    "creategradus:andesite_encased_wrought_iron_shaft",
+    "creategradus:andesite_encased_wrought_iron_cogwheel",
+    "creategradus:andesite_encased_wrought_iron_large_cogwheel",
+    "creategradus:brass_encased_wrought_iron_shaft",
+    "creategradus:brass_encased_wrought_iron_cogwheel",
+    "creategradus:brass_encased_wrought_iron_large_cogwheel",
+    "creategradus:andesite_encased_steel_shaft",
+    "creategradus:andesite_encased_steel_cogwheel",
+    "creategradus:andesite_encased_steel_large_cogwheel",
+    "creategradus:brass_encased_steel_shaft",
+    "creategradus:brass_encased_steel_cogwheel",
+    "creategradus:brass_encased_steel_large_cogwheel",
+    "creategradus:andesite_encased_black_steel_shaft",
+    "creategradus:andesite_encased_black_steel_cogwheel",
+    "creategradus:andesite_encased_black_steel_large_cogwheel",
+    "creategradus:brass_encased_black_steel_shaft",
+    "creategradus:brass_encased_black_steel_cogwheel",
+    "creategradus:brass_encased_black_steel_large_cogwheel"
+  ]
+}

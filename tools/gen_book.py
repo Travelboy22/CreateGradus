@@ -143,7 +143,7 @@ entry("tiers", "stress", "Stress and Speed", "create:stressometer", 1, [
     "$(l)Stress$() is checked against the whole network: every part on it must be able to take the stress its machines use. Big water wheels, windmills and steam engines are fine on weak parts until real work is put on them.",
 ])
 entry("tiers", "other_parts", "Belts, Chains and Others", "create:belt_connector", 2, [
-    "Belts, encased chain drives, clutches, gearshifts, speed controllers, encased shafts and chain conveyors are all andesite tier. Use them freely on light lines, but carry heavy power on metal shafts and cogwheels.",
+    "Belts, encased chain drives, clutches, gearshifts, speed controllers, Create's own encased shafts and chain conveyors are all andesite tier. Use them freely on light lines, but carry heavy power on metal shafts and cogwheels.",
     "Generators and machines have no tier of their own unless your modpack gives them one.",
 ])
 
@@ -153,10 +153,10 @@ entry("tiers", "other_parts", "Belts, Chains and Others", "create:belt_connector
 TIERS = ["bronze", "wrought_iron", "steel", "black_steel"]
 NAMES = {"bronze": "Bronze", "wrought_iron": "Wrought Iron", "steel": "Steel", "black_steel": "Black Steel"}
 entry("parts", "shafts", "Shafts", f"{NS}:bronze_shaft", 0, [
-    "Metal shafts work like Create's shaft, with the limits of their tier. Brackets fit them too.$(br2)They can't be encased: a casing would make them an andesite shaft again. Build them into walls instead.",
+    "Metal shafts work like Create's shaft, with the limits of their tier. Brackets fit them too.$(br2)Andesite and brass casings work on them as on Create's parts, and an encased metal shaft keeps its tier. A metal girder doesn't fit: that would make it an andesite shaft again.",
 ], crafting=[(f"{NS}:{t}_shaft", f"{NS}:fallback/{t}_shaft") for t in TIERS])
 entry("parts", "cogwheels", "Cogwheels", f"{NS}:bronze_cogwheel", 1, [
-    "Small and large cogwheels mesh with each other and with Create's own, of any tier. Each cog is checked at its own speed, so the fast side of a step-up needs the stronger cog.",
+    "Small and large cogwheels mesh with each other and with Create's own, of any tier. Each cog is checked at its own speed, so the fast side of a step-up needs the stronger cog. Casings work on them too, and they keep their tier.",
 ], crafting=[(f"{NS}:{pre}{t}_{part}", f"{NS}:fallback/{t}_{part}") for t in TIERS for part in ["cogwheel", "large_cogwheel"]
               for pre in [""]])
 entry("parts", "gearboxes", "Gearboxes", f"{NS}:bronze_gearbox", 2, [

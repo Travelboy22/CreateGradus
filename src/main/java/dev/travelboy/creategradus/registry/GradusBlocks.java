@@ -4,12 +4,21 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
+import com.simibubi.create.content.kinetics.simpleRelays.CogWheelBlock;
 import com.simibubi.create.content.kinetics.simpleRelays.CogwheelBlockItem;
+import com.simibubi.create.content.kinetics.simpleRelays.ShaftBlock;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheelBlock;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
 
 import dev.travelboy.creategradus.CreateGradus;
 import dev.travelboy.creategradus.block.PartTier;
 import dev.travelboy.creategradus.block.TieredCogwheelBlock;
+import dev.travelboy.creategradus.block.TieredEncasedCogwheelBlock;
+import dev.travelboy.creategradus.block.TieredEncasedShaftBlock;
 import dev.travelboy.creategradus.block.TieredGearboxBlock;
 import dev.travelboy.creategradus.block.TieredShaftBlock;
 import dev.travelboy.creategradus.block.TieredVerticalGearboxItem;
@@ -37,6 +46,11 @@ public final class GradusBlocks {
 	public static final Map<PartTier, DeferredBlock<TieredCogwheelBlock>> LARGE_COGWHEELS = new EnumMap<>(PartTier.class);
 	public static final Map<PartTier, DeferredBlock<TieredGearboxBlock>> GEARBOXES = new EnumMap<>(PartTier.class);
 	public static final Map<PartTier, DeferredItem<Item>> VERTICAL_GEARBOXES = new EnumMap<>(PartTier.class);
+	/** The casings a metal part can be put in. */
+	public static final List<String> CASINGS = List.of("andesite", "brass");
+
+	/** The encased metal parts (no items: they come from a casing on a metal part, as with Create's). */
+	public static final List<Encased> ENCASED = new ArrayList<>();
 	/** Every item, in creative tab order. */
 	public static final List<DeferredItem<? extends Item>> TAB_ORDER = new ArrayList<>();
 
@@ -67,7 +81,31 @@ public final class GradusBlocks {
 			vertical[0] = ITEMS.register(t + "_vertical_gearbox", () -> new TieredVerticalGearboxItem(gearbox.get(), new Item.Properties()));
 			VERTICAL_GEARBOXES.put(tier, vertical[0]);
 			TAB_ORDER.add(vertical[0]);
+
+			for (String casing : CASINGS) {
+				boolean brass = casing.equals("brass");
+				Supplier<Block> casingBlock = brass ? AllBlocks.BRASS_CASING::get : AllBlocks.ANDESITE_CASING::get;
+				MapColor casingColor = brass ? MapColor.TERRACOTTA_BROWN : MapColor.PODZOL;
+				String prefix = casing + "_encased_" + t + "_";
+				ENCASED.add(new Encased(tier, casing, Kind.SHAFT, shaft, BLOCKS.register(prefix + "shaft",
+					() -> new TieredEncasedShaftBlock(tier, casingBlock, shaft::get, encased(casingColor)))));
+				ENCASED.add(new Encased(tier, casing, Kind.COGWHEEL, cog, BLOCKS.register(prefix + "cogwheel",
+					() -> new TieredEncasedCogwheelBlock(tier, false, casingBlock, cog::get, encased(casingColor)))));
+				ENCASED.add(new Encased(tier, casing, Kind.LARGE_COGWHEEL, large, BLOCKS.register(prefix + "large_cogwheel",
+					() -> new TieredEncasedCogwheelBlock(tier, true, casingBlock, large::get, encased(casingColor)))));
+			}
 		}
+	}
+
+	public enum Kind {
+		SHAFT, COGWHEEL, LARGE_COGWHEEL
+	}
+
+	/** One encased metal part and the plain part it is made from. */
+	public record Encased(PartTier tier, String casing, Kind kind, DeferredBlock<? extends Block> part, DeferredBlock<? extends Block> block) {}
+
+	private static BlockBehaviour.Properties encased(MapColor color) {
+		return BlockBehaviour.Properties.of().mapColor(color).sound(SoundType.WOOD).strength(2f, 6f).noOcclusion();
 	}
 
 	private static BlockBehaviour.Properties part(MapColor color) {
@@ -84,6 +122,21 @@ public final class GradusBlocks {
 			list.add(LARGE_COGWHEELS.get(tier).get());
 		}
 		return list.toArray(Block[]::new);
+	}
+
+	/** Lets Create's casings encase the metal parts (call once, after registration). */
+	public static void registerEncasing() {
+		for (Encased e : ENCASED) {
+			if (e.kind() == Kind.SHAFT)
+				EncasingRegistry.addVariant((ShaftBlock) e.part().get(), (EncasedShaftBlock) e.block().get());
+			else
+				EncasingRegistry.addVariant((CogWheelBlock) e.part().get(), (EncasedCogwheelBlock) e.block().get());
+		}
+	}
+
+	public static Block[] encased(Kind... kinds) {
+		List<Kind> wanted = List.of(kinds);
+		return ENCASED.stream().filter(e -> wanted.contains(e.kind())).map(e -> e.block().get()).toArray(Block[]::new);
 	}
 
 	public static Block[] gearboxes() {

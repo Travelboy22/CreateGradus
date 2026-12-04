@@ -4,6 +4,12 @@
     "creategradus:wrought_iron_shaft",
     "creategradus:wrought_iron_cogwheel",
     "creategradus:wrought_iron_large_cogwheel",
-    "creategradus:wrought_iron_gearbox"
+    "creategradus:wrought_iron_gearbox",
+    "creategradus:andesite_encased_wrought_iron_shaft",
+    "creategradus:andesite_encased_wrought_iron_cogwheel",
+    "creategradus:andesite_encased_wrought_iron_large_cogwheel",
+    "creategradus:brass_encased_wrought_iron_shaft",
+    "creategradus:brass_encased_wrought_iron_cogwheel",
+    "creategradus:brass_encased_wrought_iron_large_cogwheel"
   ]
 }
