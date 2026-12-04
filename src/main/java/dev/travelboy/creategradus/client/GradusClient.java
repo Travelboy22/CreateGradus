@@ -33,6 +33,7 @@ public final class GradusClient {
 	public static void init(IEventBus modBus) {
 		GradusPartials.init();
 		BookFlags.init();
+		net.createmod.ponder.foundation.PonderIndex.addPlugin(new dev.travelboy.creategradus.client.ponder.GradusPonderPlugin());
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BookFlags::onRecipesUpdated);
 		modBus.addListener(GradusClient::registerRenderers);
 		modBus.addListener(GradusClient::clientSetup);
