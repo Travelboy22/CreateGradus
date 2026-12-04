@@ -11,42 +11,82 @@
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:bronze_cogwheel",
-      "recipe2": "creategradus:fallback/bronze_cogwheel"
+      "flag": "creategradus:main_bronze"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/bronze_cogwheel",
+      "flag": "!creategradus:main_bronze"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:bronze_large_cogwheel",
-      "recipe2": "creategradus:fallback/bronze_large_cogwheel"
+      "flag": "creategradus:main_bronze"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/bronze_large_cogwheel",
+      "flag": "!creategradus:main_bronze"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:wrought_iron_cogwheel",
-      "recipe2": "creategradus:fallback/wrought_iron_cogwheel"
+      "flag": "creategradus:main_wrought_iron"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/wrought_iron_cogwheel",
+      "flag": "!creategradus:main_wrought_iron"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:wrought_iron_large_cogwheel",
-      "recipe2": "creategradus:fallback/wrought_iron_large_cogwheel"
+      "flag": "creategradus:main_wrought_iron"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/wrought_iron_large_cogwheel",
+      "flag": "!creategradus:main_wrought_iron"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:steel_cogwheel",
-      "recipe2": "creategradus:fallback/steel_cogwheel"
+      "flag": "creategradus:main_steel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/steel_cogwheel",
+      "flag": "!creategradus:main_steel"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:steel_large_cogwheel",
-      "recipe2": "creategradus:fallback/steel_large_cogwheel"
+      "flag": "creategradus:main_steel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/steel_large_cogwheel",
+      "flag": "!creategradus:main_steel"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:black_steel_cogwheel",
-      "recipe2": "creategradus:fallback/black_steel_cogwheel"
+      "flag": "creategradus:main_black_steel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/black_steel_cogwheel",
+      "flag": "!creategradus:main_black_steel"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "creategradus:black_steel_large_cogwheel",
-      "recipe2": "creategradus:fallback/black_steel_large_cogwheel"
+      "flag": "creategradus:main_black_steel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "creategradus:fallback/black_steel_large_cogwheel",
+      "flag": "!creategradus:main_black_steel"
     }
   ]
 }
