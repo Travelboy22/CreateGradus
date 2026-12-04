@@ -58,11 +58,18 @@ version is on the `1.21.1` branch.
 **The Wright's Gradus**, a Patchouli book. Craft it from a book and any metal part; the part stays in the grid. Tasks
 are gated by advancements (craft a metal part, see a network stall, get it running again).
 
+## Ponder
+
+Hold W over any metal part, or over Create's shafts, cogwheels, gearboxes, belts and chain drives, for scenes on
+speed limits, stress limits, speeding up past a tier with cogwheels, and encasing metal parts. The metal parts are
+grouped under the Tiered Kinetic Parts tag in the ponder index and also join Create's kinetic relays tag.
+
 ## Building and testing
 
 `gradlew build` makes the jar; `gradlew runGameTestServer` runs 15 GameTests (speed and stress limits, cog
 step-ups, gearboxes, clearing a stall by slowing down, upgrading or removing load, and a datapack tier override).
-`python tools/gen_assets.py 1.20.1` and `python tools/gen_book.py 1.20.1` regenerate the assets, data and book.
+`python tools/gen_assets.py 1.20.1` and `python tools/gen_book.py 1.20.1` regenerate the assets, data and book;
+`python tools/gen_ponder.py` writes the ponder structures and copies the scene text into the lang file.
 
 ## Credits
 
