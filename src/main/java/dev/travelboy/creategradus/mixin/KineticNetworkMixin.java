@@ -79,7 +79,8 @@ public abstract class KineticNetworkMixin implements GradusNetwork {
 		if (gradus$stall != null && !gradus$breakQueued && GradusConfig.overloadAction() == GradusConfig.OverloadAction.BREAK
 			&& gameTime - gradus$stallSince >= GradusConfig.breakAfterTicks())
 			gradus$queueBreak(gameTime);
-		if (gameTime - gradus$lastCheck < interval && gameTime >= gradus$lastCheck)
+		// (lastCheck starts at MIN_VALUE: "gameTime - lastCheck" would overflow, so test for a first check explicitly)
+		if (gradus$lastCheck != Long.MIN_VALUE && gameTime >= gradus$lastCheck && gameTime - gradus$lastCheck < interval)
 			return;
 		gradus$lastCheck = gameTime;
 		gradus$check();

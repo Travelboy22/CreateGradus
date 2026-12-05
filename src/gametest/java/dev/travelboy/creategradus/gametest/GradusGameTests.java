@@ -387,6 +387,25 @@ public class GradusGameTests {
 			.thenSucceed();
 	}
 
+	/** Raising the limits in the config clears a stall without any block changing (the periodic re-check). */
+	@GameTest(template = T, batch = "config_live", timeoutTicks = 200)
+	public static void configChangeClearsExistingStall(GameTestHelper h) {
+		motor(h, 96);
+		line(h, andesite(), andesite());
+		h.startSequence()
+			.thenWaitUntil(() -> assertStalled(h, MOTOR.east(2), StallReason.Kind.SPEED))
+			.thenExecute(() -> {
+				dev.travelboy.creategradus.GradusConfig.SPEED_MULTIPLIER.set(2.0);
+				Tiers.rebuild();
+			})
+			.thenWaitUntil(() -> assertRunning(h, MOTOR.east(2), 96))
+			.thenExecute(() -> {
+				dev.travelboy.creategradus.GradusConfig.SPEED_MULTIPLIER.set(1.0);
+				Tiers.rebuild();
+			})
+			.thenSucceed();
+	}
+
 	@GameTest(template = T, batch = "events")
 	public static void eventCancelsSteelStall(GameTestHelper h) {
 		cancelSteel = true;
