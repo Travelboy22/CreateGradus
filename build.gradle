@@ -18,6 +18,11 @@ sourceSets {
 }
 
 repositories {
+    // KubeJS, Rhino and Architectury: optional integration, compile-only (runtime too with -PwithKubeJS)
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
     // Patchouli (The Wright's Gradus), a required dependency; also in the dev runs
     exclusiveContent {
         forRepository { maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' } }
@@ -48,6 +53,16 @@ dependencies {
     modRuntimeOnly "dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}"
     modImplementation "com.tterrag.registrate:Registrate:${registrate_version}"
     modImplementation "vazkii.patchouli:Patchouli:${patchouli_version}"
+
+    modCompileOnly "maven.modrinth:kubejs:${kubejs_version}"
+    modCompileOnly "maven.modrinth:rhino:${rhino_version}"
+    modCompileOnly "maven.modrinth:architectury-api:${architectury_version}"
+    // Testing the KubeJS integration in the dev client: gradlew runClient -PwithKubeJS
+    if (project.hasProperty('withKubeJS')) {
+        modRuntimeOnly "maven.modrinth:kubejs:${kubejs_version}"
+        modRuntimeOnly "maven.modrinth:rhino:${rhino_version}"
+        modRuntimeOnly "maven.modrinth:architectury-api:${architectury_version}"
+    }
     // Create and Flywheel use MixinExtras; Forge 1.20.1 does not ship it, Create's normal jar bundles it
     runtimeOnly "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
     // Gradus' own mixins (stall on overload); the processor writes the refmap

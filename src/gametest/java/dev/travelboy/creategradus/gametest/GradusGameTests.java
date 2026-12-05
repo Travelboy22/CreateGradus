@@ -348,4 +348,69 @@ public class GradusGameTests {
 			.thenExecute(() -> Tiers.load(saved))
 			.thenSucceed();
 	}
+
+	// ------------------------------------------------------------------ config, events, overload action
+
+	/** Set by eventCancelsSteelStall: the listener below then cancels stalls caused by steel shafts. */
+	private static volatile boolean cancelSteel;
+
+	static {
+		net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((dev.travelboy.creategradus.api.NetworkStallEvent e) -> {
+			if (cancelSteel && e.getBlock().getPath().equals("steel_shaft"))
+				e.setCanceled(true);
+		});
+	}
+
+	private static Block steel() {
+		return GradusBlocks.SHAFTS.get(PartTier.STEEL).get();
+	}
+
+	@GameTest(template = T, batch = "config")
+	public static void configMultiplierAndOverride(GameTestHelper h) {
+		dev.travelboy.creategradus.GradusConfig.SPEED_MULTIPLIER.set(2.0);
+		dev.travelboy.creategradus.GradusConfig.TIER_OVERRIDES.set(java.util.List.of("creategradus:bronze=-1,0"));
+		Tiers.rebuild();
+		var bronze = Tiers.all().get(new ResourceLocation("creategradus", "bronze"));
+		h.assertTrue(bronze.maxRpm() == 192 && bronze.maxStress() == 0, "bronze should be 192 RPM, no stress limit: " + bronze);
+		motor(h, 96); // andesite now allows 128
+		line(h, andesite(), andesite());
+		h.startSequence()
+			.thenWaitUntil(() -> assertRunning(h, MOTOR.east(2), 96))
+			.thenIdle(25)
+			.thenExecute(() -> assertRunning(h, MOTOR.east(2), 96))
+			.thenExecute(() -> {
+				dev.travelboy.creategradus.GradusConfig.SPEED_MULTIPLIER.set(1.0);
+				dev.travelboy.creategradus.GradusConfig.TIER_OVERRIDES.set(java.util.List.of());
+				Tiers.rebuild();
+			})
+			.thenSucceed();
+	}
+
+	@GameTest(template = T, batch = "events")
+	public static void eventCancelsSteelStall(GameTestHelper h) {
+		cancelSteel = true;
+		motor(h, 256); // steel allows 192
+		line(h, steel(), steel());
+		h.startSequence()
+			.thenIdle(30)
+			.thenExecute(() -> assertRunning(h, MOTOR.east(2), 256))
+			.thenExecute(() -> cancelSteel = false)
+			.thenSucceed();
+	}
+
+	@GameTest(template = T, batch = "break")
+	public static void breakActionBreaksOverloadedPart(GameTestHelper h) {
+		dev.travelboy.creategradus.GradusConfig.OVERLOAD_ACTION.set(dev.travelboy.creategradus.GradusConfig.OverloadAction.BREAK);
+		dev.travelboy.creategradus.GradusConfig.BREAK_AFTER.set(10);
+		motor(h, 96);
+		line(h, bronze(), andesite(), bronze());
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertBlockNotPresent(andesite(), MOTOR.east(2)))
+			.thenWaitUntil(() -> assertRunning(h, MOTOR.east(1), 96))
+			.thenExecute(() -> {
+				dev.travelboy.creategradus.GradusConfig.OVERLOAD_ACTION.set(dev.travelboy.creategradus.GradusConfig.OverloadAction.STALL);
+				dev.travelboy.creategradus.GradusConfig.BREAK_AFTER.set(100);
+			})
+			.thenSucceed();
+	}
 }

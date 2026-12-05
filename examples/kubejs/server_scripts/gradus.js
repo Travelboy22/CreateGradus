@@ -1,4 +1,4 @@
-// Create: Gradus - KubeJS 6 (Minecraft 1.20.1) examples. Copy into kubejs/server_scripts and run /reload.
+// Create: Gradus, KubeJS 6 (Minecraft 1.20.1) examples. Copy into kubejs/server_scripts and run /reload.
 
 // 1. Tier limits. A tier file is replaced as a whole: give every field (a missing max_rpm or max_stress means
 //    "no limit"). Default files: andesite, bronze, wrought_iron, steel, black_steel.
@@ -28,4 +28,29 @@ ServerEvents.tags('block', event => {
 ServerEvents.tags('item', event => {
   event.removeAll('creategradus:ingredients/wrought_iron')
   event.add('creategradus:ingredients/wrought_iron', 'tfc:metal/double_ingot/wrought_iron')
+})
+
+// 4. The guide book recipe has its own type: result book, ingredients, and the catalyst that stays in the grid.
+ServerEvents.recipes(event => {
+  event.remove({ id: 'creategradus:wrights_gradus' })
+  event.recipes.creategradus.crafting_shapeless_keep_catalyst('creategradus:wrights_gradus',
+    ['minecraft:book', 'create:andesite_alloy'], 'create:andesite_alloy')
+})
+
+// 5. Events. stall: a network is about to stall (event.cancel() lets it run). stallCleared: it runs again.
+//    partBreaking: with overloadAction = BREAK in the server config, a part is about to break.
+GradusEvents.stall(event => {
+  console.info(`${event.block} at ${event.pos} is over its ${event.kind} limit: ${event.value} > ${event.limit}`)
+})
+GradusEvents.stallCleared(event => {
+  console.info(`network at ${event.pos} runs again`)
+})
+GradusEvents.partBreaking(event => {
+  event.setDropItem(false) // overloaded parts are destroyed, not dropped
+})
+
+// 6. The Gradus binding reads tiers and stalls.
+ServerEvents.loaded(event => {
+  console.info(`Gradus tiers: ${Gradus.tiers}; create:shaft is ${Gradus.getTierOf('create:shaft')}, ` +
+    `bronze allows ${Gradus.getMaxRpm('creategradus:bronze')} RPM and ${Gradus.getMaxStress('creategradus:bronze')} SU`)
 })

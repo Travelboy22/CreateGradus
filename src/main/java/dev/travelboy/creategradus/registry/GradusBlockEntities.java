@@ -11,6 +11,11 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+/**
+ * Block entity types for the metal parts. They reuse Create's block entity classes (simple kinetic, gearbox and
+ * encased parts) so networks, goggles and contraptions treat them exactly like Create's own; only the renderers
+ * and visuals differ, to draw the tier's textures.
+ */
 public final class GradusBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, CreateGradus.MOD_ID);
 

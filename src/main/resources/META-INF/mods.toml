@@ -37,3 +37,11 @@ description='''Tiered transmission for Create. Shafts, cogwheels and gearboxes c
     versionRange="[1.20.1-85,)"
     ordering="NONE"
     side="BOTH"
+
+# Optional: recipe schema, events and the Gradus binding for scripts
+[[dependencies.creategradus]]
+    modId="kubejs"
+    mandatory=false
+    versionRange="[2001.6,)"
+    ordering="NONE"
+    side="BOTH"

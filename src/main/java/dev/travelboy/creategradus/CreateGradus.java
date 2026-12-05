@@ -42,6 +42,11 @@ public class CreateGradus {
 		BookRegistry.register(modBus);
 
 		ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, GradusConfig.SPEC);
+		ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, GradusClientConfig.SPEC);
+		// The server config loads after the datapacks, and can be edited while the world runs: either way the
+		// tiers are rebuilt with the new multipliers and overrides and sent to the players again.
+		modBus.addListener((net.minecraftforge.fml.event.config.ModConfigEvent.Loading e) -> onConfig(e.getConfig()));
+		modBus.addListener((net.minecraftforge.fml.event.config.ModConfigEvent.Reloading e) -> onConfig(e.getConfig()));
 
 		modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(GradusPackets::register));
 		modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(GradusBlocks::registerEncasing));
@@ -51,6 +56,11 @@ public class CreateGradus {
 		MinecraftForge.EVENT_BUS.addListener(TierTooltips::onItemTooltip);
 
 		DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> GradusClient.init(modBus));
+	}
+
+	private static void onConfig(ModConfig config) {
+		if (config.getSpec() == GradusConfig.SPEC)
+			Tiers.onConfigChanged();
 	}
 
 	public static ResourceLocation id(String path) {

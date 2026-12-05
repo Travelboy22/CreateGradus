@@ -27,6 +27,12 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 
+/**
+ * Client-side setup: block entity renderers and Flywheel visuals for the metal parts (each tier draws its own shaft,
+ * cog and gearbox models through {@link GradusPartials}), connected casing textures and render layers for the
+ * encased parts, the baked-model wrappers that match Create's bracketed shafts, the Ponder plugin and the guide
+ * book's recipe flags. Only called on the physical client.
+ */
 public final class GradusClient {
 	private GradusClient() {}
 

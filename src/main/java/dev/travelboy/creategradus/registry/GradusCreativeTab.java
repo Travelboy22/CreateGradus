@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
+/** The creative tab: every metal part, tier by tier, in {@link GradusBlocks#TAB_ORDER}. */
 public final class GradusCreativeTab {
 	public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, CreateGradus.MOD_ID);
 

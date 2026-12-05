@@ -20,6 +20,8 @@ public final class GoggleInfo {
 
 	/** Adds the part's tier, its speed and the network stress against the tier's limits. */
 	public static boolean addTier(List<Component> tooltip, KineticBlockEntity be, float stress, float capacity, boolean headerAdded) {
+		if (!dev.travelboy.creategradus.GradusClientConfig.goggleTier())
+			return false;
 		var entry = Tiers.of(be.getBlockState().getBlock());
 		if (entry.isEmpty())
 			return false;
