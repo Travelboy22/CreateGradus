@@ -213,8 +213,8 @@ in `GradusAPI`.
 
 ```
 gradlew build              # the jar, in build/libs
-gradlew runGameTestServer  # 23 GameTests: limits, step-ups, gearboxes, casings, clearing stalls, datapack and
-                           # config overrides, a cancelled stall event, the BREAK overload action
+gradlew runGameTestServer  # 24 GameTests: limits, step-ups, gearboxes, casings, clearing stalls, datapack and
+                           # config overrides (also live), a cancelled stall event, the BREAK overload action
 gradlew runClient -PwithKubeJS   # dev client with KubeJS, Rhino and Architectury, to try scripts
 ```
 
