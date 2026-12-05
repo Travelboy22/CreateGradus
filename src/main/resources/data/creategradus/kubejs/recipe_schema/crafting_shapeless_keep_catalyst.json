@@ -1,0 +1,11 @@
+{
+  "keys": [
+    {"name": "book", "role": "output", "type": "id"},
+    {"name": "ingredients", "role": "input", "type": {"type": "list", "component": "ingredient"}},
+    {"name": "catalyst", "role": "input", "type": "ingredient"},
+    {"name": "category", "role": "other", "type": "crafting_book_category", "optional": "misc"}
+  ],
+  "constructors": [
+    {"keys": ["book", "ingredients", "catalyst"]}
+  ]
+}

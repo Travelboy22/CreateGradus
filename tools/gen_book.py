@@ -128,13 +128,16 @@ def entry(cat, key, name, ic, sortnum, texts, crafting=(), advancement=None, spo
 # ---------------------------------------------------------------- getting started
 entry("getting_started", "welcome", "Welcome", f"{NS}:bronze_cogwheel", 0, [
     "Create: Gradus gives every part that carries rotation a $(l)tier$(). Create's own andesite shafts, cogwheels, gearboxes, belts and chain drives are the first tier. Bronze, wrought iron, steel and black steel parts follow.",
-    "Each tier has a top $(l)speed$() and a $(l)stress$() limit. When any part on a network turns too fast, or the network asks more stress of it than it can take, the $(l)whole network stalls$(), just like an overstressed one.$(br2)Nothing breaks. Upgrade the weak part and the network starts again by itself.",
+    "Each tier has a top $(l)speed$() and a $(l)stress$() limit. When any part on a network turns too fast, or the network asks more stress of it than it can take, the $(l)whole network stalls$(), just like an overstressed one.$(br2)Normally nothing breaks: upgrade the weak part and the network starts again by itself.",
 ], spotlight=f"{NS}:bronze_cogwheel")
 entry("getting_started", "goggles", "Reading the Limits", "create:goggles", 1, [
     "Wear $(item)Engineer's Goggles$() and look at a shaft, cogwheel or gearbox. You see its tier, its speed against the tier's top speed, and the network's stress against the tier's limit. A number in red is over the limit.",
     "Items show their tier and limits in their tooltip too.$(br2)On a stalled network, the goggles name the part that stalled it, where it is, and which limit it broke.",
 ])
-entry("getting_started", "this_book", "This Book", "minecraft:book", 2, [
+entry("getting_started", "ponder", "Watch It Happen", "create:goggles", 2, [
+    "Hold $(l)W$() over any metal part, or over Create's shafts, cogwheels, gearboxes, belts and chain drives, to ponder it. The scenes show a network stalling on a speed or stress limit, the goggles naming the part, and the fix.",
+])
+entry("getting_started", "this_book", "This Book", "minecraft:book", 3, [
     "Lost this book? Craft a new one from a book and any metal shaft, cogwheel or gearbox. The part stays in the crafting grid.",
 ], crafting=[f"{NS}:{BOOK}"])
 
@@ -175,6 +178,7 @@ entry("parts", "metals", "Where the Metal Comes From", "minecraft:iron_ingot", 3
 entry("stalls", "why", "Why It Stopped", "create:stressometer", 0, [
     "A stalled network looks overstressed: everything on it stops, and the goggles say $(l)Transmission overloaded$(). Look at any part of the network to see which part stalled it and why.",
     "$(l)Too fast$(): a part turns faster than its tier allows. Upgrade it, or slow the line down before it, for example with a large cogwheel driving a small one the other way round, or a speed controller.$(br2)$(l)Too much stress$(): the machines ask more than a part can take. Upgrade it, or split the machines onto another line.",
+    "Some modpacks are harsher: an overloaded part that stays stalled for a few seconds $(l)breaks$() and drops. The rest of the network then runs again. If parts start to vanish, that is why.",
 ])
 entry("stalls", "planning", "Planning a Line", f"{NS}:wrought_iron_gearbox", 1, [
     "Keep heavy generators on metal parts, then branch off light lines to small machines. A branch is still the same network: if the big line carries 6,000 SU, every andesite part on it stalls the lot.",
@@ -182,7 +186,9 @@ entry("stalls", "planning", "Planning a Line", f"{NS}:wrought_iron_gearbox", 1, 
 ])
 entry("stalls", "pack_makers", "For Pack Makers", "minecraft:knowledge_book", 2, [
     "Tiers are data files in data/<namespace>/gradus/tiers. Each has an order, max_rpm, max_stress, an optional name and colour, and the blocks it covers: block ids or tags, by default the tag creategradus:tiers/<tier>.",
-    "Add any block to a tier through its tag, for example a generator or a modded gearbox. KubeJS can change the tags and the tier files. The server config switches the speed or stress limit off, or checks stress against capacity instead of load.",
+    "Add any block to a tier through its tag, for example another mod's shaft or gearbox. A new tier is just a new file. Recipes use the item tags creategradus:ingredients/<tier>.",
+    "The server config switches either limit off, checks stress against capacity, scales all limits, overrides single tiers, and can make an overloaded part break after a delay.",
+    "With KubeJS: a recipe type for this book's recipe, the events GradusEvents.stall, stallCleared and partBreaking, and the binding Gradus to read tiers and stalls. The mod's README lists every option.",
 ])
 
 # ---------------------------------------------------------------- tasks (gated, with advancement rewards)

@@ -40,3 +40,11 @@ type="required"
 versionRange="[1.21.1-90,)"
 ordering="NONE"
 side="BOTH"
+
+# Optional: recipe schema, events and the Gradus binding for scripts
+[[dependencies.creategradus]]
+modId="kubejs"
+type="optional"
+versionRange="[2101.7,)"
+ordering="NONE"
+side="BOTH"

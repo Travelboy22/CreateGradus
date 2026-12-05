@@ -33,6 +33,11 @@ repositories {
             includeGroup 'dev.engine-room.vanillin'
         }
     }
+    // KubeJS and Rhino: optional integration, compile-only (runtime too with -PwithKubeJS)
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
     // Registrate (bundled inside Create's jar at runtime)
     exclusiveContent {
         forRepository { maven { name = 'Registrate'; url = 'https://mvn.devos.one/snapshots' } }
@@ -48,6 +53,14 @@ dependencies {
     implementation "com.tterrag.registrate:Registrate:${registrate_version}"
 
     implementation "vazkii.patchouli:Patchouli:${patchouli_version}"
+
+    compileOnly "maven.modrinth:kubejs:${kubejs_version}"
+    compileOnly "maven.modrinth:rhino:${rhino_version}"
+    // Testing the KubeJS integration in the dev client: gradlew runClient -PwithKubeJS
+    if (project.hasProperty('withKubeJS')) {
+        runtimeOnly "maven.modrinth:kubejs:${kubejs_version}"
+        runtimeOnly "maven.modrinth:rhino:${rhino_version}"
+    }
 }
 
 neoForge {

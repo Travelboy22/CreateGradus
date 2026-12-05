@@ -15,7 +15,7 @@ public final class TierTooltips {
 	private TierTooltips() {}
 
 	public static void onItemTooltip(ItemTooltipEvent event) {
-		if (!(event.getItemStack().getItem() instanceof BlockItem bi))
+		if (!dev.travelboy.creategradus.GradusClientConfig.itemTooltips() || !(event.getItemStack().getItem() instanceof BlockItem bi))
 			return;
 		Tiers.of(bi.getBlock()).ifPresent(e -> {
 			List<Component> lines = event.getToolTip();

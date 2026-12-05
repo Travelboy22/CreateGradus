@@ -28,9 +28,10 @@ import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * All transmission tiers from datapacks ({@code data/<namespace>/gradus/tiers/*.json}). The server loads them;
- * clients get a copy on join and on /reload for tooltips and goggles. Which tier a block is in is worked out from
- * each tier's {@code blocks} list (ids and #tags) and cached until the next reload or tag update.
+ * All transmission tiers from datapacks ({@code data/<namespace>/gradus/tiers/*.json}). The server loads them and
+ * applies the server config on top (limit multipliers and per-tier overrides); clients get the result as JSON on
+ * join, on /reload and when the server config changes, for tooltips and goggles. Which tier a block is in is worked
+ * out from each tier's {@code blocks} list (ids and #tags) and cached until the next reload or tag update.
  */
 public final class Tiers extends SimpleJsonResourceReloadListener {
 	public static final String DIRECTORY = "gradus/tiers";
@@ -38,7 +39,10 @@ public final class Tiers extends SimpleJsonResourceReloadListener {
 	public record Entry(ResourceLocation id, Tier tier) {}
 
 	private static volatile Map<ResourceLocation, Tier> tiers = Map.of();
+	/** The tiers as sent to clients: the datapack files with the server config applied. */
 	private static volatile Map<ResourceLocation, String> rawJson = Map.of();
+	/** The datapack files as loaded on the server, before the config is applied. */
+	private static volatile Map<ResourceLocation, String> sourceJson = Map.of();
 	private static final Map<Block, Optional<Entry>> BY_BLOCK = new ConcurrentHashMap<>();
 
 	private Tiers() {
@@ -65,11 +69,31 @@ public final class Tiers extends SimpleJsonResourceReloadListener {
 	protected void apply(Map<ResourceLocation, JsonElement> jsons, ResourceManager manager, ProfilerFiller profiler) {
 		Map<ResourceLocation, String> raw = new LinkedHashMap<>();
 		jsons.forEach((id, json) -> raw.put(id, json.toString()));
-		load(raw);
+		sourceJson = Map.copyOf(raw);
+		rebuild();
 		CreateGradus.LOGGER.info("Loaded {} transmission tiers", tiers.size());
 	}
 
-	/** Parses tiers from JSON text (datapack load on the server, sync payload on clients). */
+	/** Server: applies the config to the datapack tiers again (after a load or a config change). */
+	public static void rebuild() {
+		Map<ResourceLocation, String> adjusted = new LinkedHashMap<>();
+		sourceJson.forEach((id, text) -> Tier.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(text))
+			.resultOrPartial(err -> CreateGradus.LOGGER.error("Bad transmission tier {}: {}", id, err))
+			.ifPresent(t -> adjusted.put(id, Tier.CODEC.encodeStart(JsonOps.INSTANCE, TierAdjust.apply(id, t))
+				.getOrThrow().toString())));
+		load(adjusted);
+	}
+
+	/** Server: the server config changed; rebuild and send the new limits to everyone. */
+	public static void onConfigChanged() {
+		if (sourceJson.isEmpty())
+			return;
+		rebuild();
+		if (net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer() != null)
+			PacketDistributor.sendToAllPlayers(new TierSyncPayload(rawJson));
+	}
+
+	/** Parses tiers from JSON text, as they are (the server's adjusted tiers, or the sync payload on clients). */
 	public static void load(Map<ResourceLocation, String> raw) {
 		Map<ResourceLocation, Tier> parsed = new LinkedHashMap<>();
 		raw.forEach((id, text) -> {

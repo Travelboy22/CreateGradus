@@ -11,6 +11,14 @@
     {
       "type": "patchouli:text",
       "text": "book.creategradus.wrights_gradus.entry.stalls.pack_makers.p2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.stalls.pack_makers.p3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.creategradus.wrights_gradus.entry.stalls.pack_makers.p4"
     }
   ]
 }
